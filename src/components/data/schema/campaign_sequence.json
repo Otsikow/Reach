@@ -1,0 +1,204 @@
+{
+  "id": "102019a83727d7b7c4c8d676101c5856c50",
+  "version": "102019a83727d7b797fa702db06911746a2",
+  "schema": {
+    "name": "campaign_sequence",
+    "description": "Represents a single step or email in a drip sequence campaign.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for each data of this entity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal unique identifier."
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "campaign_id",
+        "description": "Foreign key referencing the parent email campaign.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Links sequence step to a campaign."
+        }
+      },
+      {
+        "name": "template_id",
+        "description": "Foreign key referencing an email template, if used for this step.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Optional link to a reusable template."
+        },
+        "nullable": true
+      },
+      {
+        "name": "step_number",
+        "description": "The order of this step in the sequence.",
+        "type": 2,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Defines the order of operations in a sequence."
+        },
+        "taxonomy": {
+          "category": "Email Marketing",
+          "subject": "Campaign Structure"
+        }
+      },
+      {
+        "name": "subject_line",
+        "description": "The subject line for the email at this step.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Email content for the sequence step."
+        }
+      },
+      {
+        "name": "html_content",
+        "description": "The HTML body for the email at this step.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Email content for the sequence step."
+        }
+      },
+      {
+        "name": "delay_days",
+        "description": "Number of days to wait before sending this step, after the previous step.",
+        "type": 2,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Timing configuration for the sequence."
+        },
+        "numeric": "int"
+      },
+      {
+        "name": "delay_hours",
+        "description": "Number of hours to wait before sending this step.",
+        "type": 2,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Timing configuration for the sequence."
+        },
+        "numeric": "int"
+      },
+      {
+        "name": "is_active",
+        "description": "Whether this step in the sequence is active.",
+        "type": 3,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal status flag."
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "campaign_id",
+          "step_number"
+        ],
+        "unique": true,
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "campaign_id"
+        ],
+        "referenced_entity": {
+          "name": "email_campaign"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      },
+      {
+        "referencing_fields": [
+          "template_id"
+        ],
+        "referenced_entity": {
+          "name": "email_template"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "task": {
+    "id": "691765e4d4148ecb93ea79b1",
+    "root": "691644f6e3a70626fe33ee67",
+    "project": "691644f6e3a70626fe33ee66",
+    "user": "68515350-b011-707c-1310-be9a27dff15a"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

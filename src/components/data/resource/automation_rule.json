@@ -1,0 +1,227 @@
+{
+  "id": "102019a82b244e8762eb2e2c74dc5fdc761",
+  "version": "102019a8381d8a875beab94e21ba1af70c1",
+  "schema": {
+    "name": "automation_rule",
+    "description": "Defines automation rules that trigger actions based on contact activities.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for each data of this entity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal unique identifier."
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "business_id",
+        "description": "Foreign key referencing the business this rule belongs to.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Links rule to a specific business for multi-tenancy."
+        }
+      },
+      {
+        "name": "name",
+        "description": "The name of the automation rule.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal identifier for the rule."
+        }
+      },
+      {
+        "name": "trigger_type",
+        "description": "The event type that triggers this automation.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Defines the entry point of the automation."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "ContactAdded"
+          },
+          {
+            "number": 2,
+            "value": "EmailOpened"
+          },
+          {
+            "number": 3,
+            "value": "LinkClicked"
+          },
+          {
+            "number": 4,
+            "value": "TagAdded"
+          }
+        ]
+      },
+      {
+        "name": "trigger_conditions",
+        "description": "JSON string defining the specific conditions for the trigger.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Filtering logic for the trigger."
+        }
+      },
+      {
+        "name": "action_type",
+        "description": "The type of action to perform when the rule is triggered.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Defines the outcome of the automation."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "AddTag"
+          },
+          {
+            "number": 2,
+            "value": "StartCampaign"
+          },
+          {
+            "number": 3,
+            "value": "SendEmail"
+          }
+        ]
+      },
+      {
+        "name": "action_config",
+        "description": "JSON string containing configuration for the action.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Parameters for the action to be performed."
+        }
+      },
+      {
+        "name": "is_active",
+        "description": "Whether the automation rule is currently active.",
+        "type": 3,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal status flag."
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "business_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "business_id",
+          "is_active"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "business_id",
+          "trigger_type"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "business_id"
+        ],
+        "referenced_entity": {
+          "name": "business"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      }
+    ]
+  },
+  "task": {
+    "id": "69176cf9908b7dcee7a2a618",
+    "root": "691644f6e3a70626fe33ee67",
+    "project": "691644f6e3a70626fe33ee66",
+    "user": "68515350-b011-707c-1310-be9a27dff15a"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

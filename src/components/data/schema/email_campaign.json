@@ -1,0 +1,230 @@
+{
+  "id": "102019a83727d7b7ce4b594adac998734cf",
+  "version": "102019a83727d7b797fa702db06911746a2",
+  "schema": {
+    "name": "email_campaign",
+    "description": "Defines an email campaign, its type, status, and sending details.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for each data of this entity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal unique identifier."
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "business_id",
+        "description": "Foreign key referencing the business this campaign belongs to.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Links campaign to a specific business for multi-tenancy."
+        }
+      },
+      {
+        "name": "name",
+        "description": "The name of the campaign for internal identification.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal identifier for the campaign."
+        }
+      },
+      {
+        "name": "type",
+        "description": "The type of the campaign.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Defines the campaign's behavior."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "OneTime"
+          },
+          {
+            "number": 2,
+            "value": "DripSequence"
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "description": "The current status of the campaign.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal operational status."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Draft"
+          },
+          {
+            "number": 2,
+            "value": "Scheduled"
+          },
+          {
+            "number": 3,
+            "value": "Active"
+          },
+          {
+            "number": 4,
+            "value": "Paused"
+          },
+          {
+            "number": 5,
+            "value": "Completed"
+          }
+        ]
+      },
+      {
+        "name": "from_email",
+        "description": "The email address the campaign will be sent from.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Campaign configuration data."
+        },
+        "format": "email"
+      },
+      {
+        "name": "from_name",
+        "description": "The name that will appear as the sender.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Campaign configuration data."
+        }
+      },
+      {
+        "name": "reply_to",
+        "description": "The email address where replies will be sent.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Campaign configuration data."
+        },
+        "nullable": true,
+        "format": "email"
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "business_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "business_id",
+          "status"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "business_id",
+          "type"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "business_id"
+        ],
+        "referenced_entity": {
+          "name": "business"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      }
+    ]
+  },
+  "task": {
+    "id": "691765e4d4148ecb93ea79b1",
+    "root": "691644f6e3a70626fe33ee67",
+    "project": "691644f6e3a70626fe33ee66",
+    "user": "68515350-b011-707c-1310-be9a27dff15a"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

@@ -1,0 +1,254 @@
+{
+  "id": "102019a83727d7b7dc4acf5b3acee275196",
+  "version": "102019a83727d7b797fa702db06911746a2",
+  "schema": {
+    "name": "email_event",
+    "description": "Logs events related to emails sent to contacts, such as opens and clicks.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for each data of this entity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal unique identifier."
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "campaign_id",
+        "description": "Foreign key referencing the campaign.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Links event to a campaign."
+        }
+      },
+      {
+        "name": "contact_id",
+        "description": "Foreign key referencing the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Links event to a contact."
+        }
+      },
+      {
+        "name": "sequence_id",
+        "description": "Foreign key referencing the campaign sequence step, if applicable.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Links event to a specific step in a sequence."
+        },
+        "nullable": true
+      },
+      {
+        "name": "event_type",
+        "description": "The type of email event.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Categorizes the event for reporting and automation."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Sent"
+          },
+          {
+            "number": 2,
+            "value": "Delivered"
+          },
+          {
+            "number": 3,
+            "value": "Opened"
+          },
+          {
+            "number": 4,
+            "value": "Clicked"
+          },
+          {
+            "number": 5,
+            "value": "Bounced"
+          },
+          {
+            "number": 6,
+            "value": "Complained"
+          },
+          {
+            "number": 7,
+            "value": "Unsubscribed"
+          }
+        ]
+      },
+      {
+        "name": "event_data",
+        "description": "JSON string containing event-specific data.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Stores additional context about the event."
+        },
+        "nullable": true
+      },
+      {
+        "name": "link_url",
+        "description": "The URL of the link that was clicked, for 'clicked' events.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Specific data for click tracking."
+        },
+        "nullable": true
+      },
+      {
+        "name": "ip_address",
+        "description": "IP address of the user who triggered the event.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "Potentially sensitive location-related information."
+        },
+        "nullable": true,
+        "format": "ip"
+      },
+      {
+        "name": "user_agent",
+        "description": "User agent string of the client that triggered the event.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Technical data for analytics."
+        },
+        "nullable": true
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "campaign_id",
+          "contact_id",
+          "event_type"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "create_time"
+        ],
+        "order": true
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "campaign_id"
+        ],
+        "referenced_entity": {
+          "name": "email_campaign"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      },
+      {
+        "referencing_fields": [
+          "contact_id"
+        ],
+        "referenced_entity": {
+          "name": "email_contact"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      },
+      {
+        "referencing_fields": [
+          "sequence_id"
+        ],
+        "referenced_entity": {
+          "name": "campaign_sequence"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "task": {
+    "id": "691765e4d4148ecb93ea79b1",
+    "root": "691644f6e3a70626fe33ee67",
+    "project": "691644f6e3a70626fe33ee66",
+    "user": "68515350-b011-707c-1310-be9a27dff15a"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

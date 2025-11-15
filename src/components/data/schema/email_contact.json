@@ -1,0 +1,264 @@
+{
+  "id": "102019a83727d7b7d528d93a4cfbbce49cb",
+  "version": "102019a83727d7b797fa702db06911746a2",
+  "schema": {
+    "name": "email_contact",
+    "description": "Stores contact information for email campaigns, associated with a business.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for each data of this entity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal unique identifier."
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "business_id",
+        "description": "Foreign key referencing the business this contact belongs to.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Links contact to a specific business for multi-tenancy."
+        }
+      },
+      {
+        "name": "first_name",
+        "description": "The first name of the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "Personally Identifiable Information (PII)."
+        }
+      },
+      {
+        "name": "last_name",
+        "description": "The last name of the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "Personally Identifiable Information (PII)."
+        },
+        "nullable": true
+      },
+      {
+        "name": "email",
+        "description": "The email address of the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "Personally Identifiable Information (PII)."
+        },
+        "format": "email"
+      },
+      {
+        "name": "company_name",
+        "description": "The company name of the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Business-related contact information."
+        },
+        "nullable": true
+      },
+      {
+        "name": "phone",
+        "description": "The phone number of the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "Personally Identifiable Information (PII)."
+        },
+        "nullable": true
+      },
+      {
+        "name": "tags",
+        "description": "An array of tags for categorizing the contact.",
+        "type": 101,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal data for contact segmentation."
+        },
+        "nullable": true,
+        "items": {
+          "type": 1,
+          "compliance": {
+            "confidentiality": 2,
+            "reason": "Internal classification tag."
+          }
+        }
+      },
+      {
+        "name": "notes",
+        "description": "Internal notes about the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal operational data."
+        },
+        "nullable": true
+      },
+      {
+        "name": "subscription_status",
+        "description": "The subscription status of the contact.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Essential for compliance with anti-spam laws."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Subscribed"
+          },
+          {
+            "number": 2,
+            "value": "Unsubscribed"
+          },
+          {
+            "number": 3,
+            "value": "Bounced"
+          },
+          {
+            "number": 4,
+            "value": "Complained"
+          }
+        ]
+      },
+      {
+        "name": "unsubscribe_token",
+        "description": "A unique token for the contact to unsubscribe easily.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "A sensitive token that allows modification of subscription status."
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "business_id",
+          "email"
+        ],
+        "unique": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "business_id",
+          "subscription_status"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "business_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "unsubscribe_token"
+        ],
+        "unique": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "tags"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "business_id"
+        ],
+        "referenced_entity": {
+          "name": "business"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      }
+    ]
+  },
+  "task": {
+    "id": "691765e4d4148ecb93ea79b1",
+    "root": "691644f6e3a70626fe33ee67",
+    "project": "691644f6e3a70626fe33ee66",
+    "user": "68515350-b011-707c-1310-be9a27dff15a"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

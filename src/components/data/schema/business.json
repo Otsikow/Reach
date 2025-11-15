@@ -1,0 +1,191 @@
+{
+  "id": "102019a83727d7b7b8babe12a28065ecaaa",
+  "version": "102019a83727d7b797fa702db06911746a2",
+  "schema": {
+    "name": "business",
+    "description": "Stores information about user businesses, including branding and contact details for multi-tenancy.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for each data of this entity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal unique identifier."
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "owner_id",
+        "description": "The user ID of the business owner, used for row-level security.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Foreign key for multi-tenancy and data isolation."
+        }
+      },
+      {
+        "name": "name",
+        "description": "The name of the business.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal business identifier."
+        }
+      },
+      {
+        "name": "logo_url",
+        "description": "URL for the business logo.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Publicly accessible business logo."
+        },
+        "nullable": true
+      },
+      {
+        "name": "primary_color",
+        "description": "Primary brand color in hex format (e.g., #FFFFFF).",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Publicly accessible brand color."
+        },
+        "nullable": true
+      },
+      {
+        "name": "secondary_color",
+        "description": "Secondary brand color in hex format (e.g., #000000).",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Publicly accessible brand color."
+        },
+        "nullable": true
+      },
+      {
+        "name": "contact_email",
+        "description": "Public contact email for the business.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Public business contact information."
+        },
+        "nullable": true,
+        "format": "email"
+      },
+      {
+        "name": "contact_phone",
+        "description": "Public contact phone number for the business.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Public business contact information."
+        },
+        "nullable": true
+      },
+      {
+        "name": "website_url",
+        "description": "URL for the business website.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Public business website URL."
+        },
+        "nullable": true
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "owner_id"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "owner_id"
+        ],
+        "referenced_entity": {
+          "name": "user"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      }
+    ]
+  },
+  "task": {
+    "id": "691765e4d4148ecb93ea79b1",
+    "root": "691644f6e3a70626fe33ee67",
+    "project": "691644f6e3a70626fe33ee66",
+    "user": "68515350-b011-707c-1310-be9a27dff15a"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

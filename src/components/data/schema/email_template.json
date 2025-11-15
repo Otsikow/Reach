@@ -1,0 +1,172 @@
+{
+  "id": "102019a83727d7b7ed0aeb5b09093a5c145",
+  "version": "102019a83727d7b797fa702db06911746a2",
+  "schema": {
+    "name": "email_template",
+    "description": "Stores reusable email templates for businesses.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for each data of this entity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal unique identifier."
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail information."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "business_id",
+        "description": "Foreign key referencing the business this template belongs to.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Links template to a specific business."
+        }
+      },
+      {
+        "name": "name",
+        "description": "The name of the email template.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal identifier for the template."
+        }
+      },
+      {
+        "name": "subject",
+        "description": "The default subject line for the email template.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Business-specific content."
+        }
+      },
+      {
+        "name": "body",
+        "description": "The HTML content of the email template.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Business-specific content."
+        }
+      },
+      {
+        "name": "is_default",
+        "description": "Whether this is a default template provided by the system.",
+        "type": 3,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal configuration flag."
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "business_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "business_id",
+          "name"
+        ],
+        "unique": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "business_id",
+          "is_default"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "business_id"
+        ],
+        "referenced_entity": {
+          "name": "business"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      }
+    ]
+  },
+  "task": {
+    "id": "691765e4d4148ecb93ea79b1",
+    "root": "691644f6e3a70626fe33ee67",
+    "project": "691644f6e3a70626fe33ee66",
+    "user": "68515350-b011-707c-1310-be9a27dff15a"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}
