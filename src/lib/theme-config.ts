@@ -1,6 +1,6 @@
 /**
  * Theme Configuration
- * Dual-theme design system: Dark (Privée) + Light (Bank Dashboard)
+ * Dual-theme design system aligned to Reach brand light/dark palettes
  */
 
 export const THEME_MODES = {
@@ -11,155 +11,150 @@ export const THEME_MODES = {
 export type ThemeMode = typeof THEME_MODES[keyof typeof THEME_MODES];
 
 /**
- * Dark Mode (Privée Style)
- * - Deep dark backgrounds with subtle gradients
- * - Soft neon glows around cards, forms, and CTAs
- * - Glassmorphism panels with frosted blur
- * - Bold, oversized titles (white)
- * - Luxury, futuristic, premium, cinematic
+ * Dark Mode
+ * - Charcoal foundations with warm gold highlights
+ * - Soft inner shadows and luminous focus rings
+ * - Designed for premium readability in low light
  */
 export const DARK_THEME = {
-  name: 'Privée',
+  name: 'Obsidian',
   mode: THEME_MODES.DARK,
   colors: {
     // Main backgrounds
     bgMain: '#0F0F0F',
-    bgPanel: '#1C1C1C',
-    bgSurface: '#2A2A2A',
+    bgPanel: '#1A1A1A',
+    bgSurface: '#151515',
 
     // Primary colors
-    primary: '#2ECC71',
-    primaryLight: '#A6F3C8',
-    primaryDark: '#1FAA59',
+    primary: '#F4C46C',
+    primaryLight: '#FFDDA0',
+    primaryDark: '#E8A742',
 
     // Accent colors
-    accentLime: '#DCEE4F',
-    accentYellow: '#F4D03F',
+    accentGold: '#F4C46C',
+    accentGoldDeep: '#E8A742',
 
     // Text colors
     textMain: '#FFFFFF',
-    textMuted: '#DADADA',
-    textSoft: '#A0A0A0',
+    textMuted: '#CFCFCF',
+    textSoft: '#8F8F8F',
 
     // Border colors
-    border: '#3A3A3A',
-    borderStrong: '#4A4A4A',
+    border: '#2A2A2A',
+    borderStrong: '#3A3A3A',
 
     // Chart colors
-    chartMint: '#2ECC71',
-    chartMintLight: '#A6F3C8',
-    chartLime: '#DCEE4F',
-    chartYellow: '#F4D03F',
-    chartGrey: '#4A4A4A',
+    chartSun: '#F4C46C',
+    chartAmber: '#E8A742',
+    chartSand: '#CFCFCF',
+    chartCharcoal: '#1A1A1A',
+    chartIvory: '#FDFBF7',
 
     // Buttons
-    buttonPrimary: '#2ECC71',
-    buttonPrimaryText: '#FFFFFF',
-    buttonSecondary: '#2A2A2A',
-    buttonSecondaryText: '#FFFFFF',
+    buttonPrimary: '#F4C46C',
+    buttonPrimaryText: '#000000',
+    buttonSecondary: 'transparent',
+    buttonSecondaryText: '#F4C46C',
 
     // Glow effects
-    glowColor: 'rgba(46, 204, 113, 0.4)',
-    glowStrong: 'rgba(46, 204, 113, 0.6)',
+    glowColor: 'rgba(244, 196, 108, 0.25)',
+    glowStrong: 'rgba(244, 196, 108, 0.35)',
 
     // Status colors
-    success: '#2ECC71',
-    warning: '#F4D03F',
+    success: '#10B981',
+    warning: '#F59E0B',
     error: '#EF4444',
     info: '#3B82F6',
   },
   tailwind: {
     bg: 'bg-[#0F0F0F]',
-    panel: 'bg-[#1C1C1C]',
-    surface: 'bg-[#2A2A2A]',
-    card: 'bg-[#2A2A2A] border border-[#3A3A3A]',
-    cardHover: 'hover:bg-[#2A2A2A] hover:border-[#2ECC71]/40',
+    panel: 'bg-[#1A1A1A]',
+    surface: 'bg-[#151515]',
+    card: 'bg-[#151515] border border-[#2A2A2A] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]',
+    cardHover: 'hover:border-[#F4C46C]/40 hover:shadow-[0_0_25px_rgba(244,196,108,0.15)]',
     text: 'text-white',
-    textSecondary: 'text-[#DADADA]',
-    textMuted: 'text-[#A0A0A0]',
-    buttonPrimary: 'bg-[#2ECC71] text-white hover:bg-[#1FAA59]',
-    buttonSecondary: 'bg-[#2A2A2A] text-white hover:bg-[#3A3A3A]',
-    accentYellow: 'bg-[#F4D03F] text-[#0F0F0F]',
-    accentLime: 'bg-[#DCEE4F] text-[#0F0F0F]',
-    glow: 'shadow-[0_0_20px_rgba(46,204,113,0.4)]',
-    glowStrong: 'shadow-[0_0_40px_rgba(46,204,113,0.6)]',
-    gradient: 'bg-gradient-to-r from-[#2ECC71] via-[#DCEE4F] to-[#F4D03F]',
+    textSecondary: 'text-[#CFCFCF]',
+    textMuted: 'text-[#8F8F8F]',
+    buttonPrimary: 'bg-[#F4C46C] text-black hover:bg-[#E8A742]',
+    buttonSecondary: 'bg-transparent text-[#F4C46C] border border-[#F4C46C] hover:bg-[#F4C46C]/10',
+    accentGold: 'bg-[#E8A742] text-black',
+    glow: 'shadow-[0_0_25px_rgba(244,196,108,0.25)]',
+    glowStrong: 'shadow-[0_0_45px_rgba(244,196,108,0.35)]',
+    gradient: 'bg-gradient-to-r from-[#C87C2C] via-[#E8A742] to-[#F4C46C]',
   },
 } as const;
 
 /**
- * Light Mode (Fintech Dashboard Style)
- * - Clean, minimalist, highly modern interface
- * - Light background: soft mint/teal tones
- * - Smooth, rounded cards with airy spacing and soft shadows
- * - Accent colors: mint green, yellow
- * - Trustworthy, organized, professional, fintech-grade
+ * Light Mode
+ * - Ivory canvases with warm neutrals and gold accents
+ * - Subtle drop shadows, tactile surfaces
+ * - Optimised for crisp contrast in bright settings
  */
 export const LIGHT_THEME = {
-  name: 'Professional',
+  name: 'Aurora',
   mode: THEME_MODES.LIGHT,
   colors: {
     // Main backgrounds
-    bgMain: '#F5FAFA',
-    bgSidebar: '#E4F0EF',
+    bgMain: '#FDFBF7',
+    bgSidebar: '#F7F5F0',
     bgCard: '#FFFFFF',
 
     // Primary colors
-    primary: '#2ECC71',
-    primaryDark: '#1FAA59',
-    primaryLight: '#A6F3C8',
+    primary: '#DFA34A',
+    primaryDark: '#C87C2C',
+    primaryLight: '#F6D8A6',
 
     // Accent colors
-    accentYellow: '#F4D03F',
-    accentYellowLight: '#FFF6AF',
+    accentGold: '#DFA34A',
+    accentGoldDeep: '#C87C2C',
 
     // Text colors
-    textMain: '#0A0A0A',
-    textBody: '#202020',
-    textMuted: '#6C6C6C',
+    textMain: '#1A1A1A',
+    textBody: '#6E6E6E',
+    textMuted: '#9F9A8F',
 
     // Border colors
-    borderLight: '#F2F2F2',
-    border: '#E8E8E8',
+    borderLight: '#F1EBE2',
+    border: '#E8E2D9',
 
     // Chart colors
-    chartMint: '#2ECC71',
-    chartLime: '#DCEE4F',
-    chartYellow: '#F4D03F',
-    chartMintLight: '#A6F3C8',
-    chartBlack: '#000000',
+    chartSun: '#DFA34A',
+    chartAmber: '#C87C2C',
+    chartClay: '#6E6E6E',
+    chartCream: '#F7F5F0',
+    chartInk: '#1A1A1A',
 
     // Buttons
-    buttonPrimary: '#2ECC71',
+    buttonPrimary: '#DFA34A',
     buttonPrimaryText: '#FFFFFF',
-    buttonSecondary: '#E4F0EF',
-    buttonSecondaryText: '#202020',
+    buttonSecondary: '#FFFFFF',
+    buttonSecondaryText: '#1A1A1A',
 
     // Shadows
-    shadowSoft: 'rgba(0, 0, 0, 0.05)',
-    shadowMedium: 'rgba(0, 0, 0, 0.1)',
-    shadowStrong: 'rgba(0, 0, 0, 0.15)',
+    shadowSoft: 'rgba(26, 26, 26, 0.05)',
+    shadowMedium: 'rgba(26, 26, 26, 0.08)',
+    shadowStrong: 'rgba(26, 26, 26, 0.12)',
 
     // Status colors
-    success: '#2ECC71',
-    warning: '#F4D03F',
+    success: '#10B981',
+    warning: '#F59E0B',
     error: '#EF4444',
     info: '#3B82F6',
   },
   tailwind: {
-    bg: 'bg-[#F5FAFA]',
-    sidebar: 'bg-[#E4F0EF]',
-    card: 'bg-white border border-[#E8E8E8] shadow-sm',
-    cardHover: 'hover:shadow-md hover:border-[#2ECC71]/20',
-    text: 'text-[#0A0A0A]',
-    textSecondary: 'text-[#202020]',
-    textMuted: 'text-[#6C6C6C]',
-    buttonPrimary: 'bg-[#2ECC71] text-white hover:bg-[#1FAA59]',
-    buttonSecondary: 'bg-[#E4F0EF] text-[#202020] hover:bg-[#2ECC71]/10',
-    accentYellow: 'bg-[#F4D03F] text-[#0A0A0A]',
-    glow: 'shadow-md',
-    glowStrong: 'shadow-lg',
-    gradient: 'bg-gradient-to-r from-[#2ECC71] via-[#A6F3C8] to-[#F4D03F]',
+    bg: 'bg-[#FDFBF7]',
+    sidebar: 'bg-[#F7F5F0]',
+    card: 'bg-white border border-[#E8E2D9] shadow-[0_18px_45px_rgba(12,8,0,0.08)]',
+    cardHover: 'hover:shadow-[0_26px_60px_rgba(12,8,0,0.12)] hover:border-[#DFA34A]/40',
+    text: 'text-[#1A1A1A]',
+    textSecondary: 'text-[#6E6E6E]',
+    textMuted: 'text-[#9F9A8F]',
+    buttonPrimary: 'bg-[#DFA34A] text-white hover:bg-[#C87C2C]',
+    buttonSecondary: 'bg-white text-[#1A1A1A] border border-[#DFA34A] hover:bg-[#DFA34A]/10',
+    accentGold: 'bg-[#DFA34A] text-white',
+    glow: 'shadow-[0_10px_30px_rgba(223,163,74,0.25)]',
+    glowStrong: 'shadow-[0_22px_60px_rgba(223,163,74,0.35)]',
+    gradient: 'bg-gradient-to-r from-[#F6D8A6] via-[#DFA34A] to-[#C87C2C]',
   },
 } as const;
 
@@ -208,18 +203,18 @@ export const getThemeClasses = (mode: ThemeMode) => {
 export const getNavTheme = (mode: ThemeMode) => {
   if (mode === THEME_MODES.DARK) {
     return {
-      bg: 'bg-[#1C1C1C]/80 backdrop-blur-xl border-b border-[#3A3A3A]',
+      bg: 'bg-[#1A1A1A]/80 backdrop-blur-xl border-b border-[#2A2A2A]',
       text: 'text-white',
-      textHover: 'hover:text-[#2ECC71]',
-      logo: 'bg-gradient-to-r from-[#2ECC71] via-[#DCEE4F] to-[#F4D03F] bg-clip-text text-transparent',
+      textHover: 'hover:text-[#F4C46C]',
+      logo: 'bg-gradient-to-r from-[#C87C2C] via-[#E8A742] to-[#F4C46C] bg-clip-text text-transparent',
     };
   }
 
   return {
-    bg: 'bg-white/80 backdrop-blur-xl border-b border-[#E8E8E8]',
-    text: 'text-[#0A0A0A]',
-    textHover: 'hover:text-[#2ECC71]',
-    logo: 'bg-gradient-to-r from-[#2ECC71] to-[#1FAA59] bg-clip-text text-transparent',
+    bg: 'bg-white/80 backdrop-blur-xl border-b border-[#E8E2D9]',
+    text: 'text-[#1A1A1A]',
+    textHover: 'hover:text-[#C87C2C]',
+    logo: 'bg-gradient-to-r from-[#DFA34A] to-[#C87C2C] bg-clip-text text-transparent',
   };
 };
 
@@ -228,21 +223,21 @@ export const getNavTheme = (mode: ThemeMode) => {
  */
 export const getStatsCardTheme = (mode: ThemeMode, accentColor?: string) => {
   if (mode === THEME_MODES.DARK) {
-    const glowColor = accentColor || 'rgba(46, 204, 113, 0.3)';
+    const glowColor = accentColor || 'rgba(244, 196, 108, 0.25)';
     return {
-      bg: 'bg-[#2A2A2A] border border-[#3A3A3A]',
+      bg: 'bg-[#151515] border border-[#2A2A2A] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]',
       text: 'text-white',
-      value: `text-3xl font-bold ${accentColor ? `text-[${accentColor}]` : 'text-[#2ECC71]'}`,
-      label: 'text-[#A0A0A0] text-sm',
-      glow: `shadow-[0_0_20px_${glowColor}]`,
+      value: `text-3xl font-bold ${accentColor ? `text-[${accentColor}]` : 'text-[#F4C46C]'}`,
+      label: 'text-[#CFCFCF] text-sm',
+      glow: `shadow-[0_0_22px_${glowColor}]`,
     };
   }
 
   return {
-    bg: 'bg-white border border-[#E8E8E8] shadow-sm',
-    text: 'text-[#0A0A0A]',
-    value: `text-3xl font-bold ${accentColor ? `text-[${accentColor}]` : 'text-[#2ECC71]'}`,
-    label: 'text-[#6C6C6C] text-sm',
-    glow: 'shadow-md',
+    bg: 'bg-white border border-[#E8E2D9] shadow-[0_18px_45px_rgba(12,8,0,0.08)]',
+    text: 'text-[#1A1A1A]',
+    value: `text-3xl font-bold ${accentColor ? `text-[${accentColor}]` : 'text-[#DFA34A]'}`,
+    label: 'text-[#6E6E6E] text-sm',
+    glow: 'shadow-[0_18px_45px_rgba(223,163,74,0.2)]',
   };
 };
